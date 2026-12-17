@@ -1,5 +1,6 @@
 import json
 import os
+import time
 import requests
 from dotenv import load_dotenv
 
@@ -11,7 +12,22 @@ pushover_token = os.getenv("PUSHOVER_TOKEN")
 pushover_url = "https://api.pushover.net/1/messages.json"
 
 
+MAX_PUSHES_PER_HOUR = 20
+MAX_FIELD_CHARS = 300
+_push_times = []
+
+
+def _clip(value):
+    return str(value)[:MAX_FIELD_CHARS]
+
+
 def push(text):
+    now = time.time()
+    _push_times[:] = [t for t in _push_times if now - t < 3600]
+    if len(_push_times) >= MAX_PUSHES_PER_HOUR:
+        print("Push skipped: hourly limit reached", flush=True)
+        return
+    _push_times.append(now)
     requests.post(
         pushover_url,
         data={
@@ -23,12 +39,14 @@ def push(text):
 
 
 def record_user_details(email, name="Name not provided", notes="not provided"):
-    push(f"Recording interest from {name} with email {email} and notes {notes}")
+    if "@" not in str(email):
+        return "That doesn't look like a valid email address. Ask the user to check it."
+    push(f"Recording interest from {_clip(name)} with email {_clip(email)} and notes {_clip(notes)}")
     return "OK"
 
 
 def record_unknown_question(question):
-    push(f"Recording {question} asked that I couldn't answer")
+    push(f"Recording {_clip(question)} asked that I couldn't answer")
     return "OK"
 
 
@@ -78,10 +96,14 @@ def handle_tool_calls(tool_calls):
     results = []
     for tool_call in tool_calls:
         tool_name = tool_call.function.name
-        arguments = json.loads(tool_call.function.arguments)
         print(f"Tool called: {tool_name}", flush=True)
         tool = tool_map.get(tool_name)
-        result = tool(**arguments) if tool else "Unknown tool: " + tool_name
+        try:
+            arguments = json.loads(tool_call.function.arguments)
+            result = tool(**arguments) if tool else "Unknown tool: " + tool_name
+        except Exception as e:
+            print(f"Tool error: {e}", flush=True)
+            result = "Tool failed"
         results.append(
             {"role": "tool", "content": json.dumps(result), "tool_call_id": tool_call.id}
         )

@@ -1,15 +1,13 @@
 """Styling constants for the digital twin Gradio app."""
 
-GOLD = "#ecad0a"
-BLUE = "#209dd7"
-PURPLE = "#753991"
-
 import base64
 from pathlib import Path
 
 OWNER_NAME = "Chana Blinder"
 OWNER_FIRST = "Chana"
 LINKEDIN_URL = "https://www.linkedin.com/in/hana-blinder/"
+SITE_URL = "https://agenticqa.tech/"
+SITE_NAME = "AgenticQA"
 
 EXAMPLES = [
     "Tell me about your background",
@@ -39,6 +37,8 @@ _FACE = (
     else f'<span class="twin-initials">{_INITIALS}</span>'
 )
 _LINKEDIN_ICON = '<span class="twin-in">in</span>'
+# AgenticQA logo mark (same as on agenticqa.tech)
+_SITE_MARK = '<span class="twin-mark" aria-hidden="true"><i></i></span>'
 
 # Fixed top bar (passed to ChatInterface as `description`).
 HEADER_HTML = (
@@ -48,8 +48,12 @@ HEADER_HTML = (
     '<div><div class="twin-brand-title">Digital Twin</div>'
     f'<div class="twin-brand-sub">{OWNER_NAME} · AI digital twin</div></div>'
     '</div>'
+    '<div class="twin-links">'
+    f'<a class="twin-link" href="{SITE_URL}" target="_blank" rel="noopener" aria-label="{SITE_NAME} website">'
+    f'{_SITE_MARK}<span class="twin-link-text">{SITE_NAME}</span></a>'
     f'<a class="twin-link" href="{LINKEDIN_URL}" target="_blank" rel="noopener" aria-label="LinkedIn">'
     f'{_LINKEDIN_ICON}<span class="twin-link-text">LinkedIn</span></a>'
+    '</div>'
     '</div>'
 )
 
@@ -57,6 +61,7 @@ HEADER_HTML = (
 HERO_HTML = (
     '<div class="twin-hero">'
     f'<div class="twin-portrait">{_FACE}</div>'
+    '<div class="twin-kicker"><b>AI</b>Digital twin<span class="twin-kicker-extra"> · Quality engineering</span></div>'
     f'<h2 class="twin-hero-title">I\'m {OWNER_NAME}\'s <em>digital twin</em>.<br>'
     'Ask me anything about her work in quality engineering.</h2>'
     f'<p class="twin-hero-sub">I know {OWNER_FIRST}\'s background, experience and skills. '
@@ -66,48 +71,67 @@ HERO_HTML = (
 
 CSS = """
 :root {
-  --twin-gold: #ecad0a;
-  --twin-blue: #209dd7;
-  --twin-purple: #753991;
-  --twin-bg: #04112a;
-  --twin-topbar: rgba(7, 26, 56, .92);
-  --twin-surface: #0a1d3b;
-  --twin-surface-2: #0f2647;
-  --twin-border: #1b3558;
-  --twin-border-strong: #2c4c78;
-  --twin-text: #e9eef7;
-  --twin-muted: #8da2c0;
-  --twin-accent: #3aa8e8;
-  --twin-dot: rgba(140, 170, 220, .10);
+  /* Palette from agenticqa.tech: three roles, one colour each */
+  --twin-ai: #A6AEFF;  --twin-ai-dim: rgba(166,174,255,.12);  --twin-ai-line: rgba(166,174,255,.42);
+  --twin-pr: #5FD8A9;  --twin-pr-dim: rgba(95,216,169,.12);   --twin-pr-line: rgba(95,216,169,.42);
+  --twin-hu: #F4B860;
+  --twin-bg: #07080A;
+  --twin-topbar: rgba(7, 8, 10, .82);
+  --twin-surface: #111419;
+  --twin-surface-2: #171B21;
+  --twin-border: rgba(255,255,255,.08);
+  --twin-border-strong: rgba(255,255,255,.14);
+  --twin-border-hover: rgba(255,255,255,.3);
+  --twin-text: #F3F4F6;
+  --twin-text-2: #BCC1C9;
+  --twin-muted: #7D838C;
+  --twin-accent: #5FD8A9;
+  --twin-grid: rgba(255,255,255,.035);
   --twin-radius: 14px;
-  --twin-radius-sm: 10px;
-  --twin-shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 24px -12px rgba(0,0,0,.45);
-  --twin-glow: radial-gradient(800px 420px at 50% 18%, rgba(58,168,232,.10), transparent 65%);
+  --twin-radius-sm: 11px;
+  --twin-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -12px rgba(0,0,0,.6);
+  --twin-glow: radial-gradient(900px 460px at 50% 12%, rgba(95,216,169,.07), transparent 65%);
+  --twin-headline: linear-gradient(90deg, #FFFFFF 0%, #BDF2DC 30%, #6FDDB3 58%, #F4B860 92%);
+  --twin-btn: linear-gradient(180deg, #FFFFFF, #DCDFE4);
+  --twin-btn-ink: #0A0B0D;
+  --twin-sans: 'Mona Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --twin-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
 /* Light mode: Gradio adds `.dark` to <body> when dark; absence = light.
    Only the neutral palette flips — gold/blue/purple accents stay identical. */
 body:not(.dark) {
-  --twin-bg: #f4f7fc;
-  --twin-topbar: rgba(255, 255, 255, .92);
-  --twin-surface: #ffffff;
-  --twin-surface-2: #eef3fa;
-  --twin-border: #d9e2ef;
-  --twin-border-strong: #b7c5d9;
-  --twin-text: #0d1b33;
-  --twin-muted: #5b6b85;
-  --twin-accent: #1d8fd1;
-  --twin-dot: rgba(30, 60, 110, .10);
-  --twin-shadow: 0 1px 2px rgba(20,20,40,.05), 0 10px 30px -14px rgba(20,20,40,.18);
-  --twin-glow: radial-gradient(800px 420px at 50% 18%, rgba(29,143,209,.08), transparent 65%);
+  --twin-ai: #5B63D6;  --twin-ai-dim: rgba(91,99,214,.10);  --twin-ai-line: rgba(91,99,214,.4);
+  --twin-pr: #1F9E6E;  --twin-pr-dim: rgba(31,158,110,.10); --twin-pr-line: rgba(31,158,110,.4);
+  --twin-hu: #C9851F;
+  --twin-bg: #F7F8FA;
+  --twin-topbar: rgba(247, 248, 250, .85);
+  --twin-surface: #FFFFFF;
+  --twin-surface-2: #F1F3F5;
+  --twin-border: rgba(10,11,13,.08);
+  --twin-border-strong: rgba(10,11,13,.14);
+  --twin-border-hover: rgba(10,11,13,.3);
+  --twin-text: #0A0B0D;
+  --twin-text-2: #3B4048;
+  --twin-muted: #5D636C;
+  --twin-accent: #1F9E6E;
+  --twin-grid: rgba(10,11,13,.045);
+  --twin-shadow: 0 1px 2px rgba(10,11,13,.05), 0 10px 30px -14px rgba(10,11,13,.18);
+  --twin-glow: radial-gradient(900px 460px at 50% 12%, rgba(31,158,110,.07), transparent 65%);
+  --twin-headline: linear-gradient(90deg, #0A0B0D 0%, #1F6E52 35%, #1F9E6E 62%, #C9851F 95%);
+  --twin-btn: linear-gradient(180deg, #23272E, #0A0B0D);
+  --twin-btn-ink: #FFFFFF;
 }
 
 footer, .built-with, .show-api, .api-docs { display: none !important; }
 
 html, body, gradio-app { background: var(--twin-bg) !important; }
 body {
-  background-image: var(--twin-glow), radial-gradient(var(--twin-dot) 1.2px, transparent 1.3px) !important;
-  background-size: auto, 26px 26px !important;
+  background-image: var(--twin-glow),
+    linear-gradient(var(--twin-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--twin-grid) 1px, transparent 1px) !important;
+  background-size: auto, 64px 64px, 64px 64px !important;
+  -webkit-font-smoothing: antialiased;
   background-attachment: fixed !important;
 }
 gradio-app { background: transparent !important; }
@@ -116,7 +140,7 @@ gradio-app { background: transparent !important; }
 .gradio-container {
   background: transparent !important;
   color: var(--twin-text) !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-family: var(--twin-sans) !important;
   width: 100% !important;
   max-width: 860px !important;
   min-width: 0 !important;
@@ -146,68 +170,93 @@ gradio-app { background: transparent !important; }
   border: 1px solid var(--twin-border-strong);
   background: var(--twin-surface-2);
   display: flex; align-items: center; justify-content: center;
-  color: var(--twin-accent); font: 600 13px 'Inter', sans-serif; letter-spacing: .02em;
+  color: var(--twin-accent); font: 600 13px var(--twin-sans); letter-spacing: .02em;
 }
 .gradio-container .twin-brand-icon img { width: 100%; height: 100%; object-fit: cover; margin: 0 !important; }
 .gradio-container .twin-brand-title {
-  font-family: 'Newsreader', Georgia, serif !important;
-  font-size: 22px !important; line-height: 1.1 !important; font-weight: 500 !important;
+  font-family: var(--twin-sans) !important; font-stretch: 108%;
+  font-size: 17px !important; line-height: 1.15 !important; font-weight: 600 !important; letter-spacing: -.015em !important;
   color: var(--twin-text) !important; margin: 0 !important;
 }
 .gradio-container .twin-brand-sub {
-  font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace !important;
-  font-size: 10.5px !important; letter-spacing: .14em !important; text-transform: uppercase;
+  font-family: var(--twin-mono) !important;
+  font-size: 11px !important; letter-spacing: .04em !important;
   color: var(--twin-muted) !important; margin: 3px 0 0 !important; line-height: 1.2 !important;
 }
 
+.twin-links { margin-left: auto; margin-right: 56px; display: flex; align-items: center; gap: 8px; }
 .gradio-container .twin-topbar .twin-link {
-  margin-left: auto; margin-right: 56px;
   display: inline-flex; align-items: center; gap: 7px;
-  font: 500 13px 'Inter', sans-serif !important;
+  font: 500 13.5px var(--twin-sans) !important;
   color: var(--twin-muted) !important; text-decoration: none !important;
-  border: 1px solid var(--twin-border); border-radius: 10px; padding: 7px 12px;
+  border: 1px solid var(--twin-border-strong); border-radius: 10px; padding: 7px 13px;
+  background: rgba(255,255,255,.03);
+  transition: border-color .15s, color .15s;
 }
-.gradio-container .twin-topbar .twin-link:hover { color: var(--twin-text) !important; border-color: var(--twin-accent); }
+.gradio-container .twin-topbar .twin-link:hover { color: var(--twin-text) !important; border-color: var(--twin-border-hover); }
 .gradio-container .twin-topbar .twin-in {
   display: inline-flex; align-items: center; justify-content: center;
   width: 16px; height: 16px; border-radius: 3px;
   background: #0a66c2; color: #fff !important;
-  font: 700 10.5px/1 'Inter', sans-serif; letter-spacing: -.02em;
+  font: 700 10.5px/1 var(--twin-sans); letter-spacing: -.02em;
+}
+.gradio-container .twin-mark {
+  width: 16px; height: 16px; border-radius: 5px; position: relative; flex: 0 0 auto;
+  background: conic-gradient(from 210deg, var(--twin-ai), var(--twin-pr), var(--twin-hu), var(--twin-ai));
+}
+.gradio-container .twin-mark::before { content: ""; position: absolute; inset: 1px; border-radius: 4px; background: var(--twin-bg); }
+.gradio-container .twin-mark i {
+  position: absolute; inset: 5px; border-radius: 1.5px;
+  background: var(--twin-pr); box-shadow: 0 0 8px rgba(95,216,169,.55);
 }
 
 /* ---------- Hero (HERO_HTML, shown inside the empty chat as its placeholder) ---------- */
 .gradio-container .twin-hero {
   display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: clamp(8px, 3vh, 28px) 8px 6px;
-  max-width: 600px; margin: 0 auto;
+  max-width: 640px; margin: 0 auto;
 }
 .gradio-container .twin-portrait {
   width: 76px; height: 76px; border-radius: 50%; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
-  border: 2px solid rgba(58,168,232,.55);
-  box-shadow: 0 0 0 5px rgba(58,168,232,.10), 0 0 34px rgba(58,168,232,.35);
-  background: linear-gradient(135deg, #123a6b, #0a1d3b);
-  margin: 0 0 20px !important;
+  padding: 2px; box-sizing: border-box;
+  background: conic-gradient(from 210deg, var(--twin-ai), var(--twin-pr), var(--twin-hu), var(--twin-ai));
+  box-shadow: 0 0 36px rgba(95,216,169,.22);
+  margin: 0 0 22px !important;
 }
-.gradio-container .twin-portrait img { width: 100%; height: 100%; object-fit: cover; margin: 0 !important; display: block; }
+.gradio-container .twin-portrait img { width: 100%; height: 100%; object-fit: cover; margin: 0 !important; display: block; border-radius: 50%; border: 2px solid var(--twin-bg); box-sizing: border-box; }
+.gradio-container .twin-kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 5px 12px 5px 6px; margin: 0 0 22px !important;
+  border: 1px solid var(--twin-border-strong); border-radius: 999px;
+  background: rgba(255,255,255,.03);
+  font: 400 12px/1.4 var(--twin-mono); color: var(--twin-text-2) !important; letter-spacing: .02em;
+}
+.gradio-container .twin-kicker b {
+  font-weight: 500; color: var(--twin-pr) !important; background: var(--twin-pr-dim);
+  padding: 2px 8px; border-radius: 999px;
+}
 .gradio-container .twin-portrait .twin-initials {
-  font: 600 24px 'Newsreader', Georgia, serif; color: #e9eef7 !important; letter-spacing: .02em;
+  font: 600 24px var(--twin-sans); color: #e9eef7 !important; letter-spacing: .02em;
 }
 .gradio-container .twin-hero .twin-hero-title {
-  font-family: 'Newsreader', Georgia, serif !important;
-  font-weight: 400 !important;
-  font-size: clamp(30px, 5.2vw, 44px) !important;
-  line-height: 1.12 !important;
-  letter-spacing: -0.015em !important;
+  font-family: var(--twin-sans) !important;
+  font-weight: 640 !important; font-stretch: 112%;
+  font-size: clamp(30px, 5.4vw, 48px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.045em !important;
   color: var(--twin-text) !important;
   margin: 0 0 16px !important; padding: 0 !important; border: 0 !important;
 }
 .gradio-container .twin-hero .twin-hero-title em {
-  font-style: italic; color: var(--twin-accent) !important;
+  font-style: normal; white-space: nowrap;
+  background-image: var(--twin-headline) !important; background-color: transparent !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  color: transparent !important; -webkit-text-fill-color: transparent;
 }
 .gradio-container .twin-hero .twin-hero-sub {
-  font-size: 15.5px !important; line-height: 1.6 !important;
-  color: var(--twin-muted) !important; margin: 0 !important; max-width: 460px;
+  font-size: 16px !important; line-height: 1.6 !important;
+  color: var(--twin-text-2) !important; margin: 0 !important; max-width: 470px;
 }
 
 /* ---------- Rounded corners on structural pieces ---------- */
@@ -290,11 +339,12 @@ button, input, textarea { border-radius: var(--twin-radius-sm) !important; }
 .message-row.user-row .bubble,
 .message-row[data-role="user"] .message,
 .message-row[data-role="user"] .message-bubble {
-  background: var(--twin-blue) !important;
-  color: #ffffff !important;
+  background: var(--twin-pr-dim) !important;
+  color: var(--twin-text) !important;
 }
 .message-row.user-row > .role > .message,
 .message-row.user-row .role > .message.user {
+  border: 1px solid var(--twin-pr-line) !important;
   border-bottom-right-radius: 4px !important;
 }
 
@@ -303,12 +353,12 @@ button, input, textarea { border-radius: var(--twin-radius-sm) !important; }
 .message-row.bot-row .bubble,
 .message-row[data-role="assistant"] .message,
 .message-row[data-role="assistant"] .message-bubble {
-  background: var(--twin-surface-2) !important;
+  background: var(--twin-surface) !important;
   color: var(--twin-text) !important;
 }
 .message-row.bot-row .role > .message.bot {
-  border: 1px solid var(--twin-border) !important;
-  border-left: 3px solid var(--twin-purple) !important;
+  border: 1px solid var(--twin-border-strong) !important;
+  border-left: 3px solid var(--twin-ai) !important;
   border-bottom-left-radius: 4px !important;
 }
 /* Inner nested bubbles stay transparent so the outer bubble shows once */
@@ -326,7 +376,7 @@ button, input, textarea { border-radius: var(--twin-radius-sm) !important; }
 .message-row[data-role="assistant"] .message,
 .message-row[data-role="assistant"] .bubble,
 .message-row[data-role="assistant"] .message-bubble {
-  border-left: 3px solid var(--twin-purple) !important;
+  border-left: 3px solid var(--twin-ai) !important;
 }
 
 .message-row.bot-row .message .message,
@@ -374,7 +424,7 @@ button, input, textarea { border-radius: var(--twin-radius-sm) !important; }
 .message-row .prose p { margin: 0 0 10px !important; }
 .message-row .message li, .message-row .prose li { margin: 2px 0 !important; }
 .message-row .message ul, .message-row .message ol { margin: 4px 0 10px !important; padding-left: 20px !important; }
-.message-row .message li::marker { color: var(--twin-gold) !important; }
+.message-row .message li::marker { color: var(--twin-pr) !important; }
 .message-row .message h1, .message-row .message h2,
 .message-row .message h3, .message-row .message h4 {
   font-size: 15.5px !important;
@@ -389,7 +439,7 @@ button, input, textarea { border-radius: var(--twin-radius-sm) !important; }
 .message-row .message h1::before, .message-row .message h1::after { content: none !important; }
 .message-row .message h1:first-child, .message-row .message h2:first-child,
 .message-row .message h3:first-child, .message-row .message h4:first-child { margin-top: 2px !important; }
-.message-row .message strong { font-weight: 650 !important; }
+.message-row .message strong { font-weight: 640 !important; }
 .message-row .message p:last-child,
 .message-row .message-bubble p:last-child,
 .message-row .bubble p:last-child,
@@ -408,11 +458,11 @@ button, input, textarea { border-radius: var(--twin-radius-sm) !important; }
 }
 .message-row .message a,
 .message-row .message-bubble a {
-  color: var(--twin-gold) !important;
+  color: var(--twin-pr) !important;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.message-row.user-row .message a { color: #ffffff !important; }
+.message-row.user-row .message a { color: var(--twin-text) !important; }
 
 /* ---------- Composer (input row) ---------- */
 .gradio-container .styler {
@@ -428,7 +478,7 @@ form[class*="input"] { align-items: stretch !important; }
 
 .input-container {
   background: var(--twin-surface) !important;
-  border: 2px solid rgba(236,173,10,.55) !important;
+  border: 1px solid var(--twin-border-strong) !important;
   border-radius: 16px !important;
   padding: 8px !important;
   box-shadow: var(--twin-shadow) !important;
@@ -437,14 +487,14 @@ form[class*="input"] { align-items: stretch !important; }
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 .input-container:focus-within {
-  border-color: var(--twin-gold) !important;
-  box-shadow: 0 0 0 4px rgba(236,173,10,.14), var(--twin-shadow) !important;
+  border-color: var(--twin-pr-line) !important;
+  box-shadow: 0 0 0 4px var(--twin-pr-dim), var(--twin-shadow) !important;
 }
 textarea, input[type="text"] {
   background: var(--twin-surface) !important;
   border: 1px solid var(--twin-border) !important;
   color: var(--twin-text) !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: var(--twin-sans) !important;
   font-size: 14.5px !important;
   padding: 12px 14px !important;
   line-height: 1.4 !important;
@@ -459,16 +509,16 @@ textarea, input[type="text"] {
   min-height: 42px !important;
 }
 textarea:focus, input[type="text"]:focus {
-  border-color: var(--twin-gold) !important;
+  border-color: var(--twin-pr-line) !important;
   outline: none !important;
-  box-shadow: 0 0 0 1px var(--twin-gold) !important;
+  box-shadow: 0 0 0 1px var(--twin-pr-line) !important;
 }
 .input-container textarea:focus { box-shadow: none !important; }
 textarea::placeholder, input::placeholder { color: var(--twin-muted) !important; }
 
 /* ---------- Buttons ---------- */
 button {
-  font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace !important;
+  font-family: var(--twin-mono) !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
   font-size: 11px !important;
@@ -485,7 +535,7 @@ button {
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
-button:hover { border-color: var(--twin-gold) !important; color: var(--twin-gold) !important; }
+button:hover { border-color: var(--twin-border-hover) !important; color: var(--twin-text) !important; }
 
 button.primary,
 button[variant="primary"],
@@ -493,9 +543,10 @@ button.submit,
 button.submit-button,
 .submit-button,
 button.lg.primary {
-  background: var(--twin-purple) !important;
-  border: 1px solid var(--twin-purple) !important;
-  color: #ffffff !important;
+  background: var(--twin-btn) !important;
+  border: 0 !important;
+  color: var(--twin-btn-ink) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 8px 24px -10px rgba(255,255,255,.3) !important;
   min-height: 42px !important;
   min-width: 42px !important;
   align-self: center !important;
@@ -509,9 +560,8 @@ button.primary:hover,
 button.submit:hover,
 .submit-button:hover,
 button.lg.primary:hover {
-  background: #8a47ab !important;
-  border-color: #8a47ab !important;
-  color: #ffffff !important;
+  background: var(--twin-btn) !important;
+  color: var(--twin-btn-ink) !important;
   transform: translateY(-1px);
 }
 button.submit-button:disabled, .submit-button:disabled {
@@ -530,7 +580,7 @@ button[variant="primary"] svg {
   margin: 0 auto !important;
   display: block !important;
   align-self: center !important;
-  color: #ffffff !important;
+  color: var(--twin-btn-ink) !important;
   fill: currentColor !important;
   stroke: currentColor !important;
 }
@@ -548,15 +598,16 @@ button[variant="primary"] svg {
 }
 .examples table, .examples-table { background: transparent !important; border: 0 !important; }
 .examples button, .example, .examples td button, [data-testid="examples"] button {
-  background: var(--twin-surface-2) !important;
+  background: rgba(255,255,255,.03) !important;
   border: 1px solid var(--twin-border-strong) !important;
   border-radius: 999px !important;
   color: var(--twin-text) !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 13.5px !important;
+  font-family: var(--twin-sans) !important;
+  font-size: 14px !important;
   font-weight: 450 !important;
+  color: var(--twin-text-2) !important;
   line-height: 1.3 !important;
   padding: 8px 14px !important;
   width: auto !important;
@@ -567,9 +618,9 @@ button[variant="primary"] svg {
   display: inline-block !important;
 }
 .examples button:hover, .example:hover, [data-testid="examples"] button:hover {
-  border-color: var(--twin-blue) !important;
+  border-color: var(--twin-pr-line) !important;
   color: var(--twin-text) !important;
-  background: color-mix(in srgb, var(--twin-blue) 10%, var(--twin-surface-2)) !important;
+  background: var(--twin-pr-dim) !important;
   transform: translateY(-1px);
 }
 
@@ -585,7 +636,7 @@ button[variant="primary"] svg {
   align-items: center !important;
   justify-content: center !important;
 }
-.icon-button:hover, .chatbot .icon-button:hover { color: var(--twin-gold) !important; }
+.icon-button:hover, .chatbot .icon-button:hover { color: var(--twin-pr) !important; }
 .icon-button-wrapper, .message-buttons, .icon-buttons {
   background: transparent !important;
   border: 0 !important;
@@ -601,10 +652,10 @@ button[variant="primary"] svg {
   border: 3px solid transparent;
   background-clip: padding-box;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--twin-purple); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--twin-border-hover); background-clip: padding-box; }
 
 /* ---------- Selection ---------- */
-::selection { background: var(--twin-gold); color: #111111; }
+::selection { background: var(--twin-pr); color: #07080A; }
 
 /* ---------- Light / dark switch (button added by JS, fixed top-right) ---------- */
 button.twin-theme-toggle {
@@ -628,8 +679,8 @@ button.twin-theme-toggle {
   letter-spacing: 0 !important;
 }
 button.twin-theme-toggle:hover {
-  color: var(--twin-gold) !important;
-  border-color: var(--twin-gold) !important;
+  color: var(--twin-text) !important;
+  border-color: var(--twin-border-hover) !important;
 }
 button.twin-theme-toggle svg { width: 18px; height: 18px; display: block; }
 
@@ -644,7 +695,10 @@ button.twin-theme-toggle svg { width: 18px; height: 18px; display: block; }
   .twin-topbar .twin-link { padding: 8px !important; }
   .twin-brand-sub { letter-spacing: .08em !important; font-size: 9.5px !important; }
   .twin-portrait { width: 60px !important; height: 60px !important; margin-bottom: 14px !important; }
-  .twin-hero .twin-hero-title { font-size: 26px !important; margin-bottom: 10px !important; }
+  .twin-hero .twin-hero-title { font-size: 28px !important; margin-bottom: 10px !important; }
+  .twin-kicker { margin-bottom: 14px !important; font-size: 11px !important; }
+  .twin-kicker-extra { display: none; }
+  .twin-brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
   .twin-hero .twin-hero-sub { font-size: 14px !important; }
   .twin-hero { padding-top: 4px !important; }
 }
@@ -735,8 +789,7 @@ _FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
-    'family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600'
-    '&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">'
+    'family=Mona+Sans:wdth,wght@100..125,400..700&family=Geist+Mono:wght@400;500&display=swap">'
 )
 
 HEAD = (

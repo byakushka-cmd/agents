@@ -232,6 +232,7 @@ gradio-app { background: transparent !important; }
   background: rgba(255,255,255,.03);
   font: 400 12px/1.4 var(--twin-mono); color: var(--twin-text-2) !important; letter-spacing: .02em;
 }
+.gradio-container .twin-kicker .twin-kicker-extra { color: var(--twin-text-2) !important; }
 .gradio-container .twin-kicker b {
   font-weight: 500; color: var(--twin-pr) !important; background: var(--twin-pr-dim);
   padding: 2px 8px; border-radius: 999px;
@@ -701,6 +702,15 @@ button.twin-theme-toggle svg { width: 18px; height: 18px; display: block; }
   .twin-brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
   .twin-hero .twin-hero-sub { font-size: 14px !important; }
   .twin-hero { padding-top: 4px !important; }
+}
+
+/* Shorter laptop screens: tighten the hero so all suggestions stay visible */
+@media (max-height: 900px) and (min-width: 641px) {
+  .twin-hero { padding-top: 0 !important; }
+  .twin-portrait { width: 64px !important; height: 64px !important; margin-bottom: 14px !important; }
+  .twin-kicker { margin-bottom: 14px !important; }
+  .twin-hero .twin-hero-title { font-size: 40px !important; margin-bottom: 12px !important; }
+  .twin-hero .twin-hero-sub { font-size: 15px !important; }
 }
 
 /* ---------- Small screens ----------
